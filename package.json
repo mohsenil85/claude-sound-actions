@@ -1,0 +1,17 @@
+{
+  "name": "claude-sound-actions",
+  "version": "1.0.0",
+  "description": "Sound effects for Claude Code actions via hooks",
+  "bin": {
+    "claude-sounds": "./bin/cli.js"
+  },
+  "scripts": {
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "keywords": ["claude", "claude-code", "sound-effects", "hooks"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "jsfxr": "^1.4.0"
+  }
+}
