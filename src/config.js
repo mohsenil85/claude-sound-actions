@@ -27,6 +27,23 @@ const HOOK_MAPPING = {
   PreCompact: [{ event: 'compact' }],
 };
 
+// Juiciness levels — controls intensity of sound effects
+const JUICINESS_LEVELS = {
+  eensy: 0.08,
+  chill: 0.25,
+  groovy: 0.5,
+  juicy: 0.75,
+  unhinged: 1.0,
+};
+
+const JUICINESS_DESCRIPTIONS = {
+  eensy: 'Tiny little clicks and chirps',
+  chill: 'Subtle, quiet, short',
+  groovy: 'Balanced, moderate',
+  juicy: 'Punchy, present, full',
+  unhinged: 'Maximum chaos',
+};
+
 // Verbosity tiers — each level includes all events from lower levels
 const VERBOSITY_TIERS = {
   low: [
@@ -50,7 +67,7 @@ function readConfig() {
   try {
     return JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
   } catch {
-    return { verbosity: 'high' };
+    return { verbosity: 'high', juiciness: 'unhinged' };
   }
 }
 
@@ -67,6 +84,20 @@ function setVerbosity(level) {
   const config = readConfig();
   config.verbosity = level;
   writeConfig(config);
+}
+
+function getJuiciness() {
+  return readConfig().juiciness || 'unhinged';
+}
+
+function setJuiciness(level) {
+  const config = readConfig();
+  config.juiciness = level;
+  writeConfig(config);
+}
+
+function getJuicinessMultiplier(level) {
+  return JUICINESS_LEVELS[level || getJuiciness()];
 }
 
 function getEventsForVerbosity(level) {
@@ -160,6 +191,8 @@ module.exports = {
   HOOK_MAPPING,
   VERBOSITY_TIERS,
   VERBOSITY_LEVELS,
+  JUICINESS_LEVELS,
+  JUICINESS_DESCRIPTIONS,
   readSettings,
   writeSettings,
   addHooks,
@@ -167,4 +200,7 @@ module.exports = {
   getVerbosity,
   setVerbosity,
   getEventsForVerbosity,
+  getJuiciness,
+  setJuiciness,
+  getJuicinessMultiplier,
 };

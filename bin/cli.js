@@ -29,6 +29,11 @@ switch (command) {
     verbosity(args[0]);
     break;
   }
+  case 'juiciness': {
+    const juiciness = require('../src/commands/juiciness');
+    juiciness(args[0]);
+    break;
+  }
   default:
     console.log('claude-sound-actions - Sound effects for Claude Code\n');
     console.log('Usage: claude-sounds <command>\n');
@@ -38,5 +43,6 @@ switch (command) {
     console.log('  play <event>       Play a sound by event name (used by hooks)');
     console.log('  preview            Preview all sounds');
     console.log('  verbosity [level]  Get or set verbosity (low, medium, high)');
+    console.log('  juiciness [level]  Get or set juiciness (eensy, chill, groovy, juicy, unhinged)');
     break;
 }
