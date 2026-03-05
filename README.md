@@ -24,6 +24,7 @@ That's it. Claude Code will now make monkey noises.
 | `claude-sounds play <event>` | Play a single sound by event name (used internally by hooks) |
 | `claude-sounds preview` | Play all 15 sounds sequentially |
 | `claude-sounds verbosity [level]` | Show current verbosity, or set it to `low`, `medium`, or `high` |
+| `claude-sounds juiciness [level]` | Show current juiciness, or set it to `eensy`, `chill`, `groovy`, `juicy`, or `unhinged` |
 
 ## Verbosity Levels
 
@@ -42,6 +43,24 @@ claude-sounds verbosity medium
 ```
 
 This updates both the config and the Claude Code hooks in one step.
+
+## Juiciness Levels
+
+Control the intensity of each sound effect (orthogonal to verbosity — juiciness scales *how* sounds play, verbosity controls *which* sounds play):
+
+| Level | Intensity | Vibe |
+|---|---|---|
+| **eensy** | 8% | Tiny little clicks and chirps |
+| **chill** | 25% | Subtle, quiet, short |
+| **groovy** | 50% | Balanced, moderate |
+| **juicy** | 75% | Punchy, present, full |
+| **unhinged** | 100% | Maximum chaos (default) |
+
+Change juiciness at any time — sounds are regenerated automatically:
+
+```bash
+claude-sounds juiciness groovy
+```
 
 ## Sound Events
 
