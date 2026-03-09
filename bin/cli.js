@@ -34,6 +34,16 @@ switch (command) {
     juiciness(args[0]);
     break;
   }
+  case 'mute': {
+    const mute = require('../src/commands/mute');
+    mute(args[0]);
+    break;
+  }
+  case 'unmute': {
+    const mute = require('../src/commands/mute');
+    mute('off');
+    break;
+  }
   default:
     console.log('claude-sound-actions - Sound effects for Claude Code\n');
     console.log('Usage: claude-sounds <command>\n');
@@ -44,5 +54,7 @@ switch (command) {
     console.log('  preview            Preview all sounds');
     console.log('  verbosity [level]  Get or set verbosity (low, medium, high)');
     console.log('  juiciness [level]  Get or set juiciness (eensy, chill, groovy, juicy, unhinged)');
+    console.log('  mute               Mute all sounds');
+    console.log('  unmute             Unmute sounds');
     break;
 }

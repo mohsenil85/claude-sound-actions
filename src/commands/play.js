@@ -1,12 +1,16 @@
 const { spawn } = require('child_process');
 const path = require('path');
 const fs = require('fs');
-const { SOUNDS_DIR } = require('../config');
+const { SOUNDS_DIR, isMuted } = require('../config');
 
 function play(event) {
   if (!event) {
     console.error('Usage: claude-sounds play <event>');
     process.exit(1);
+  }
+
+  if (isMuted()) {
+    process.exit(0);
   }
 
   const wavPath = path.join(SOUNDS_DIR, `${event}.wav`);

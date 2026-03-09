@@ -25,6 +25,8 @@ That's it. Claude Code will now make monkey noises.
 | `claude-sounds preview` | Play all 15 sounds sequentially |
 | `claude-sounds verbosity [level]` | Show current verbosity, or set it to `low`, `medium`, or `high` |
 | `claude-sounds juiciness [level]` | Show current juiciness, or set it to `eensy`, `chill`, `groovy`, `juicy`, or `unhinged` |
+| `claude-sounds mute` | Mute all sounds |
+| `claude-sounds unmute` | Unmute sounds |
 
 ## Verbosity Levels
 
@@ -61,6 +63,17 @@ Change juiciness at any time — sounds are regenerated automatically:
 ```bash
 claude-sounds juiciness groovy
 ```
+
+## Mute
+
+Quickly silence all sounds without changing your verbosity or juiciness settings:
+
+```bash
+claude-sounds mute     # silence all sounds
+claude-sounds unmute   # re-enable sounds
+```
+
+Hooks stay installed — muting just skips playback, so you can toggle instantly.
 
 ## Sound Events
 

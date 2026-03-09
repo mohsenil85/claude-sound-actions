@@ -67,8 +67,18 @@ function readConfig() {
   try {
     return JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
   } catch {
-    return { verbosity: 'high', juiciness: 'unhinged' };
+    return { verbosity: 'high', juiciness: 'unhinged', muted: false };
   }
+}
+
+function isMuted() {
+  return readConfig().muted === true;
+}
+
+function setMuted(muted) {
+  const config = readConfig();
+  config.muted = muted;
+  writeConfig(config);
 }
 
 function writeConfig(config) {
@@ -203,4 +213,6 @@ module.exports = {
   getJuiciness,
   setJuiciness,
   getJuicinessMultiplier,
+  isMuted,
+  setMuted,
 };
